@@ -55,9 +55,15 @@ class DashboardController extends Controller
         // Last 14 days trend for mini chart
         $visitTrend = PageVisit::dailyTrend(14);
 
+        $bookingsByStatus = Booking::selectRaw('status, COUNT(*) as count')
+            ->groupBy('status')
+            ->pluck('count', 'status');
+
+        $topPages = PageVisit::topPages(30, 6);
+
         return view('admin.dashboard', compact(
             'stats', 'visitorStats', 'recentBookings', 'recentReviews',
-            'revenueByMonth', 'topTours', 'visitTrend'
+            'revenueByMonth', 'topTours', 'visitTrend', 'bookingsByStatus', 'topPages'
         ));
     }
 
