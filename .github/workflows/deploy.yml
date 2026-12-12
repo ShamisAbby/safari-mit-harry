@@ -24,12 +24,12 @@ jobs:
       - name: Upload changed files via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: 77.37.37.66
+          username: u713307449.safarimitharry.com
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           port: 21
-          server-dir: ${{ secrets.FTP_SERVER_DIR || 'domains/safarimitharry.com/public_html/' }}
+          server-dir: public_html/
           exclude: |
             **/.git*
             **/.git*/**
