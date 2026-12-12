@@ -1,0 +1,54 @@
+name: Deploy to safarimitharry.com (Hostinger)
+
+# Every push to main uploads the changed files to the live site.
+# Only files that changed since the last deploy are sent (state is kept in
+# .ftp-deploy-sync-state.json on the server). Server-only data is never touched:
+# .env, the SQLite database, uploaded images in storage/, logs, caches and vendor/.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload changed files via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          server-dir: ${{ secrets.FTP_SERVER_DIR || 'domains/safarimitharry.com/public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            **/.DS_Store
+            .env
+            .env.backup
+            .env.production
+            vendor/**
+            node_modules/**
+            database/*.sqlite*
+            storage/app/**
+            storage/framework/**
+            storage/logs/**
+            bootstrap/cache/**
+            public/storage
+            public/storage/**
+            Safari Images/**
+            Safari Packages/**
+            tests/**
+            README.md
+            DEPLOY.md
