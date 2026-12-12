@@ -50,5 +50,6 @@ jobs:
             Safari Images/**
             Safari Packages/**
             tests/**
+            public/favicon.ico
             README.md
             DEPLOY.md
