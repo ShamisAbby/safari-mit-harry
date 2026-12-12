@@ -1,0 +1,17 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build && npm run postbuild",
+        "postbuild": "CSS_FILE=$(find public/build/assets -maxdepth 1 -name 'app-*.css' ! -name 'app-Boy2BXnQ.css' ! -name 'app-CH7Mo3IV.css' | head -n 1) && cp \"$CSS_FILE\" public/build/assets/app-Boy2BXnQ.css && cp \"$CSS_FILE\" public/build/assets/app-CH7Mo3IV.css",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^3.1",
+        "tailwindcss": "^4.0.0",
+        "vite": "^8.0.0"
+    }
+}

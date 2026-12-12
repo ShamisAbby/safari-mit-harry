@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Transactional and utility pages: no search value, and they create
+# thin near-duplicate URLs. Keeping crawl budget on tour pages instead.
+Disallow: /buchen/
+Disallow: /buchung-bestaetigung/
+Disallow: /anfrage/
+Disallow: /anfrage-bestaetigung/
+Disallow: /bewertung/
+Disallow: /wunschliste
+Disallow: /suche
+
+Sitemap: https://www.safarimitharry.com/sitemap.xml

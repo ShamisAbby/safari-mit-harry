@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Safari Mit Harry – Custom Pagination & Utilities */
+.pagination {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.pagination .page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1.5px solid #e2e8f0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    text-decoration: none;
+    transition: all 0.2s;
+    background: white;
+}
+
+.pagination .page-link:hover {
+    background: #1F4D3A;
+    color: white;
+    border-color: #1F4D3A;
+}
+
+.pagination .page-item.active .page-link {
+    background: #1F4D3A;
+    color: white;
+    border-color: #1F4D3A;
+}
+
+.pagination .page-item.disabled .page-link {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Smooth page transitions */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Loading bar for page transitions */
+#nprogress .bar {
+    background: #D4A017 !important;
+    height: 3px !important;
+}

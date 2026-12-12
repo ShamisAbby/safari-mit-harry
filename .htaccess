@@ -1,0 +1,20 @@
+<FilesMatch "\.(php|phtml)$">
+    SetHandler application/x-lsphp84
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    Options -Indexes
+    RewriteEngine On
+
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+    RewriteRule ^storage/(.*)$ public/storage/$1 [L]
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/|$) - [F,L]
+    RewriteRule ^(artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|vite\.config\.(js|ts)|README\.md)$ - [F,L]
+
+    RewriteRule ^$ public/index.php [L]
+    RewriteRule ^public/ - [L]
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>
