@@ -4,7 +4,7 @@ Pushing to `main` deploys to https://safarimitharry.com automatically
 (`.github/workflows/deploy.yml`, FTPS upload of changed files only).
 
 ## One-time setup
-FTP host `77.37.37.66`, user `u713307449.safarimitharry.com`, folder `public_html/` are set in the workflow.
+FTP host `77.37.37.66`, user `u713307449.safarimitharry.com`, folder `./` (the FTP account opens directly in public_html) are set in the workflow.
 Add one repository secret: GitHub → Settings → Secrets and variables → Actions → New repository secret
 → name `FTP_PASSWORD`, value = the FTP password (hPanel → Files → FTP Accounts → Change FTP password).
 
