@@ -1159,6 +1159,7 @@
 
             <form action="{{ route('review.store', $tour->id) }}" method="POST">
                 @csrf
+                    @include('partials.antispam')
                 <div class="review-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
                     <div>
                         <label style="display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--safari-green);margin-bottom:6px;">Name *</label>

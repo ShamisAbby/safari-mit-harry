@@ -162,6 +162,7 @@
 
                 <form action="{{ route('contact.store') }}" method="POST">
                     @csrf
+                    @include('partials.antispam')
                     <div class="contact-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;">
                         <div>
                             <label style="display:block;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--safari-green);margin-bottom:8px;">Name *</label>

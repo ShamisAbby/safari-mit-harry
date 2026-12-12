@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin'      => \App\Http\Middleware\AdminMiddleware::class,
             'role'       => \Spatie\Permission\Middleware\RoleMiddleware::class,
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
+            'antispam'   => \App\Http\Middleware\BlockSpam::class,
         ]);
 
         // Track page visits on every web request (runs after response is built)

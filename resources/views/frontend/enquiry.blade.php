@@ -136,6 +136,7 @@
 
             <form action="{{ route('enquiry.store', $tour->slug) }}" method="POST">
                 @csrf
+                    @include('partials.antispam')
 
                 <div class="form-section-title"><i class="fas fa-user"></i> Ihre Kontaktdaten</div>
                 <div class="enq-grid-2">

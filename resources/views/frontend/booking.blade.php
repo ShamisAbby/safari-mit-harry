@@ -49,6 +49,7 @@
 
             <form action="{{ route('booking.store', $tour->slug) }}" method="POST">
                 @csrf
+                    @include('partials.antispam')
 
                 <!-- Personal Details -->
                 <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--safari-dark);margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--safari-sand);">

@@ -25,8 +25,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/ueber-uns', [HomeController::class, 'about'])->name('about');
 Route::get('/kontakt', [ContactController::class, 'index'])->name('contact');
-Route::post('/kontakt', [ContactController::class, 'store'])->name('contact.store');
-Route::post('/newsletter', [ContactController::class, 'newsletter'])->name('newsletter.store');
+Route::post('/kontakt', [ContactController::class, 'store'])->name('contact.store')->middleware(['throttle:public-forms', 'antispam']);
+Route::post('/newsletter', [ContactController::class, 'newsletter'])->name('newsletter.store')->middleware(['throttle:public-forms', 'antispam']);
 Route::get('/sitemap.xml', [HomeController::class, 'sitemap'])->name('sitemap');
 
 // ── Legal pages ───────────────────────────────────────────────────────────
@@ -53,16 +53,16 @@ Route::get('/tour/{slug}', [TourController::class, 'show'])->name('tour.show');
 
 // Booking
 Route::get('/buchen/{slug}', [BookingController::class, 'create'])->name('booking.create');
-Route::post('/buchen/{slug}', [BookingController::class, 'store'])->name('booking.store');
+Route::post('/buchen/{slug}', [BookingController::class, 'store'])->name('booking.store')->middleware(['throttle:public-forms', 'antispam']);
 Route::get('/buchung-bestaetigung/{ref}', [BookingController::class, 'confirmation'])->name('booking.confirmation');
 
 // Enquiry (for tours with hidden price)
 Route::get('/anfrage/{slug}', [EnquiryController::class, 'create'])->name('enquiry.create');
-Route::post('/anfrage/{slug}', [EnquiryController::class, 'store'])->name('enquiry.store');
+Route::post('/anfrage/{slug}', [EnquiryController::class, 'store'])->name('enquiry.store')->middleware(['throttle:public-forms', 'antispam']);
 Route::get('/anfrage-bestaetigung/{ref}', [EnquiryController::class, 'confirmation'])->name('enquiry.confirmation');
 
 // Reviews
-Route::post('/bewertung/{tourId}', [ReviewController::class, 'store'])->name('review.store');
+Route::post('/bewertung/{tourId}', [ReviewController::class, 'store'])->name('review.store')->middleware(['throttle:public-forms', 'antispam']);
 
 // Wishlist (session-based)
 Route::post('/wunschliste/{tourId}', [TourController::class, 'toggleWishlist'])->name('wishlist.toggle');

@@ -1272,6 +1272,7 @@
         <!-- Form  single connected pill -->
         <form action="{{ route('newsletter.store') }}" method="POST" style="max-width:540px;margin:0 auto;">
             @csrf
+                    @include('partials.antispam')
             <div class="newsletter-pill-form" style="display:flex;align-items:stretch;background:white;border-radius:60px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.18);">
                 <div style="flex:1;display:flex;align-items:center;padding:0 22px;gap:10px;">
                     <i class="fas fa-envelope" style="color:#bbb;font-size:15px;flex-shrink:0;"></i>

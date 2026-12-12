@@ -10,6 +10,9 @@ use Illuminate\Http\Request;
 
 class ContactController extends Controller
 {
+    /** Must match the <option>s of the subject select in frontend/contact.blade.php. */
+    public const SUBJECTS = ['Safari-Anfrage', 'Sansibar-Tour', 'Preisanfrage', 'Buchungsänderung', 'Allgemeine Frage'];
+
     public function index()
     {
         return view('frontend.contact');
@@ -21,9 +24,18 @@ class ContactController extends Controller
             'name' => 'required|string|max:150',
             'email' => 'required|email|max:255',
             'phone' => 'nullable|string|max:30',
-            'subject' => 'required|string|max:200',
+            'subject' => ['required', 'string', \Illuminate\Validation\Rule::in(self::SUBJECTS)],
             'message' => 'required|string|max:3000',
         ]);
+
+        // Same sender + same text within 24 hours: treat as a resend, store once.
+        $duplicate = ContactMessage::where('email', $validated['email'])
+            ->where('message', $validated['message'])
+            ->where('created_at', '>=', now()->subDay())
+            ->exists();
+        if ($duplicate) {
+            return back()->with('success', 'Ihre Nachricht wurde erfolgreich gesendet! Wir melden uns bald bei Ihnen.');
+        }
 
         $message = ContactMessage::create($validated);
 
