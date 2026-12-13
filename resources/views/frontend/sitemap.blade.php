@@ -27,11 +27,13 @@
         <loc>{{ url('/tour/' . $tour->slug) }}</loc>
         <lastmod>{{ $tour->updated_at->toAtomString() }}</lastmod>
         <priority>0.8</priority>
-@if($tour->featured_image)
-        <image:image><image:loc>{{ $tour->featured_image_url }}</image:loc></image:image>
-@endif
-@foreach($tour->galleries as $img)
-        <image:image><image:loc>{{ asset('storage/' . $img->image) }}</image:loc></image:image>
+@php
+        $imgs = collect([$tour->featured_image ? $tour->featured_image_url : null])
+            ->merge($tour->galleries->map(fn ($g) => asset('storage/' . $g->image)))
+            ->filter()->unique()->take(10);
+@endphp
+@foreach($imgs as $imgUrl)
+        <image:image><image:loc>{{ $imgUrl }}</image:loc></image:image>
 @endforeach
     </url>
 @endforeach
