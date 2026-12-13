@@ -18,6 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'antispam'   => \App\Http\Middleware\BlockSpam::class,
         ]);
 
+        // safarimitharry.com -> www.safarimitharry.com (301), before anything else.
+        $middleware->prepend(\App\Http\Middleware\CanonicalHost::class);
+
         // Track page visits on every web request (runs after response is built)
         $middleware->appendToGroup('web', \App\Http\Middleware\TrackPageVisit::class);
 

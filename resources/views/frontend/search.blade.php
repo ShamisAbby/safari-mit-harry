@@ -1,5 +1,6 @@
 @extends('layouts.frontend')
 @section('title', ($query ? 'Suchergebnisse für "' . $query . '"' : 'Safari Suche') . ' | Safari Mit Harry')
+@section('robots', 'noindex, follow')
 
 @push('head')
 <style>

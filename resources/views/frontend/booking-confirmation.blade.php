@@ -1,6 +1,7 @@
 @extends('layouts.frontend')
 @section('nav_solid','1')   {{-- light page: keep the nav readable --}}
 @section('title', 'Buchungsbestätigung | Safari Mit Harry')
+@section('robots', 'noindex, follow')
 
 @section('content')
 <div style="padding-top:80px;background:#f8f6f3;min-height:100vh;display:flex;align-items:center;justify-content:center;padding-bottom:80px;">

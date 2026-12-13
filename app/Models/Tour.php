@@ -27,6 +27,18 @@ class Tour extends Model
         'rating' => 'decimal:2',
     ];
 
+    protected static function booted(): void
+    {
+        // Tell Bing & co. about new or changed tour pages (after the response is sent).
+        static::saved(function (Tour $tour) {
+            if (! $tour->is_active) {
+                return;
+            }
+            $urls = ['https://'.\App\Support\IndexNow::HOST.'/tour/'.$tour->slug];
+            dispatch(fn () => \App\Support\IndexNow::submit($urls))->afterResponse();
+        });
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(TourCategory::class, 'category_id');

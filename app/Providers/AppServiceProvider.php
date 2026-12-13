@@ -6,6 +6,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -25,6 +26,14 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::defaultView('vendor.pagination.tailwind');
         Paginator::defaultSimpleView('vendor.pagination.simple-tailwind');
+
+        // On the live site every generated link (canonical, sitemap, Open Graph,
+        // schema) uses the one official address, whatever APP_URL says.
+        $host = strtolower((string) request()->getHost());
+        if ($host === 'safarimitharry.com' || $host === 'www.safarimitharry.com') {
+            URL::forceRootUrl('https://www.safarimitharry.com');
+            URL::forceScheme('https');
+        }
 
         // Public forms (contact, newsletter, booking, enquiry, review):
         // at most 3 submissions per minute and 10 per day from one IP.

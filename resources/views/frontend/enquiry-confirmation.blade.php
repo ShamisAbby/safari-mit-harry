@@ -1,6 +1,7 @@
 @extends('layouts.frontend')
 @section('nav_solid','1')   {{-- light page: keep the nav readable --}}
 @section('title', 'Anfrage eingegangen | Safari Mit Harry')
+@section('robots', 'noindex, follow')
 
 @section('content')
 <section style="min-height:70vh;display:flex;align-items:center;justify-content:center;background:var(--safari-sand);padding:80px 20px;">

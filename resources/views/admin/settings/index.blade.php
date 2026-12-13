@@ -53,8 +53,18 @@
                         <input type="text" name="settings[seo_keywords]" class="form-control" value="{{ $settings['seo_keywords']->value ?? '' }}">
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Google Analytics ID</label>
+                        <label class="form-label">Google Analytics 4 – Measurement ID</label>
                         <input type="text" name="settings[google_analytics]" class="form-control" value="{{ $settings['google_analytics']->value ?? '' }}" placeholder="G-XXXXXXXXXX">
+                        <small style="color:#6b7280;">Only loads after the visitor accepts the cookie banner (DSGVO).</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Google Search Console – verification code</label>
+                        <input type="text" name="settings[google_site_verification]" class="form-control" value="{{ $settings['google_site_verification']->value ?? '' }}" placeholder="e.g. AbC123... (only the content value)">
+                        <small style="color:#6b7280;">From Search Console → "HTML tag" method: paste just the value of content="…".</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bing Webmaster Tools – verification code</label>
+                        <input type="text" name="settings[bing_site_verification]" class="form-control" value="{{ $settings['bing_site_verification']->value ?? '' }}" placeholder="msvalidate.01 value">
                     </div>
                 </div>
             </div>

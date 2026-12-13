@@ -1,44 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+@php
+    $static = [
+        [url('/'), '1.0'],
+        [url('/tansania-safaris'), '0.9'],
+        [url('/tansania-safaris/tagesausfluege'), '0.9'],
+        [url('/tansania-safaris/mehrtaegige-safaris'), '0.9'],
+        [url('/ueber-uns'), '0.7'],
+        [url('/kontakt'), '0.6'],
+    ];
+@endphp
+@foreach($static as [$loc, $prio])
     <url>
-        <loc>{{ url('/') }}</loc>
-        <changefreq>weekly</changefreq>
-        <priority>1.0</priority>
+        <loc>{{ $loc }}</loc>
+@if($lastTourUpdate)
+        <lastmod>{{ $lastTourUpdate }}</lastmod>
+@endif
+        <priority>{{ $prio }}</priority>
     </url>
-    <url>
-        <loc>{{ url('/ueber-uns') }}</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>{{ url('/tansania-safaris') }}</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>{{ url('/tansania-safaris/tagesausfluege') }}</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>{{ url('/tansania-safaris/mehrtaegige-safaris') }}</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    {{-- The Sansibar tours live on a separate domain. A sitemap may only list
-         URLs on its own host, and /sansibar-touren is a redirect, so neither
-         belongs here. The link in the navigation is what passes authority. --}}
-    <url>
-        <loc>{{ url('/kontakt') }}</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    @foreach($tours as $tour)
+@endforeach
+{{-- The Sansibar tours live on a separate domain (harrydeutscherreiseleiter.com).
+     A sitemap may only list URLs on its own host, and /sansibar-touren is a
+     redirect, so neither belongs here. --}}
+@foreach($tours as $tour)
     <url>
         <loc>{{ url('/tour/' . $tour->slug) }}</loc>
         <lastmod>{{ $tour->updated_at->toAtomString() }}</lastmod>
-        <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+@if($tour->featured_image)
+        <image:image><image:loc>{{ $tour->featured_image_url }}</image:loc></image:image>
+@endif
+@foreach($tour->galleries as $img)
+        <image:image><image:loc>{{ asset('storage/' . $img->image) }}</image:loc></image:image>
+@endforeach
     </url>
-    @endforeach
+@endforeach
 </urlset>

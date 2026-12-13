@@ -8,17 +8,33 @@
     <title>@yield('title', 'Safari Mit Harry | Luxus Tansania Safari & Sansibar Touren')</title>
     <meta name="description" content="@yield('meta_description', 'Erleben Sie die Magie Afrikas mit Safari Mit Harry. Luxus Safaris in der Serengeti, Ngorongoro und traumhafte Sansibar Touren.')">
     <meta name="keywords" content="@yield('meta_keywords', 'Tansania Safari, Sansibar Urlaub, Serengeti Safari, Ngorongoro, Afrika Luxus Safari')">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="{{ url()->current() }}">
+    {{-- Pages that should not appear in Google set @section('robots', 'noindex, follow'). --}}
+    <meta name="robots" content="@yield('robots', 'index, follow, max-image-preview:large, max-snippet:-1')">
+    <link rel="canonical" href="@yield('canonical', url()->current())">
+    <link rel="alternate" hreflang="de" href="@yield('canonical', url()->current())">
+    <link rel="alternate" hreflang="x-default" href="@yield('canonical', url()->current())">
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
+    @php
+        $gscVerify  = trim((string) \App\Models\Setting::get('google_site_verification', ''));
+        $bingVerify = trim((string) \App\Models\Setting::get('bing_site_verification', ''));
+    @endphp
+    @if($gscVerify)<meta name="google-site-verification" content="{{ $gscVerify }}">@endif
+    @if($bingVerify)<meta name="msvalidate.01" content="{{ $bingVerify }}">@endif
+
+    <!-- Open Graph / social previews -->
+    @php $ogImage = trim($__env->yieldContent('og_image')) ?: asset('images/og-safari.jpg'); @endphp
+    <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:title" content="@yield('og_title', 'Safari Mit Harry')">
     <meta property="og:description" content="@yield('og_description', 'Luxus Tansania Safari & Sansibar Touren')">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="@yield('og_image', asset('images/og-safari.jpg'))">
+    <meta property="og:url" content="@yield('canonical', url()->current())">
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:image:alt" content="@yield('og_title', 'Safari Mit Harry')">
     <meta property="og:site_name" content="Safari Mit Harry">
     <meta property="og:locale" content="de_DE">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('og_title', 'Safari Mit Harry')">
+    <meta name="twitter:description" content="@yield('og_description', 'Luxus Tansania Safari & Sansibar Touren')">
+    <meta name="twitter:image" content="{{ $ogImage }}">
 
     <!-- Favicon -->
     @php
@@ -81,6 +97,40 @@
         }
     @endphp
     <script type="application/ld+json">{!! json_encode($schemaOrg, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json">{!! json_encode([
+        '@context'   => 'https://schema.org',
+        '@type'      => 'WebSite',
+        '@id'        => url('/').'#website',
+        'name'       => 'Safari Mit Harry',
+        'url'        => url('/'),
+        'inLanguage' => 'de-DE',
+        'publisher'  => ['@id' => url('/').'#organisation'],
+        'potentialAction' => [
+            '@type'       => 'SearchAction',
+            'target'      => url('/suche').'?q={search_term_string}',
+            'query-input' => 'required name=search_term_string',
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+
+    {{-- Google Analytics 4 with Consent Mode v2 (DSGVO): nothing is stored and
+         no analytics cookies are set until the visitor accepts the banner. --}}
+    @php $ga4 = trim((string) \App\Models\Setting::get('google_analytics', '')); @endphp
+    @if(preg_match('/^G-[A-Z0-9]+$/i', $ga4))
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        gtag('consent', 'default', {
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+            analytics_storage: 'denied', wait_for_update: 500
+        });
+        try { if (localStorage.getItem('smh_consent') === 'granted') {
+            gtag('consent', 'update', { analytics_storage: 'granted' });
+        } } catch (e) {}
+        gtag('js', new Date());
+        gtag('config', @json($ga4), { anonymize_ip: true });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ $ga4 }}"></script>
+    @endif
 
     {{-- Per-page breadcrumb trail, supplied by the page via @section('breadcrumbs'). --}}
     @hasSection('breadcrumb_json')
@@ -1529,6 +1579,37 @@
         counterObserver.observe(countersSection);
     }
 </script>
+
+@if(preg_match('/^G-[A-Z0-9]+$/i', $ga4 ?? ''))
+{{-- Cookie consent for Google Analytics (Consent Mode v2). --}}
+<div id="smh-consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden
+     style="position:fixed;left:16px;right:16px;bottom:16px;z-index:9998;max-width:560px;margin:0 auto;background:#fff;color:#1a1a1a;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.25);padding:18px 20px;font-family:Montserrat,sans-serif;">
+    <p style="margin:0 0 12px;font-size:13.5px;line-height:1.55;">
+        Wir möchten mit <strong>Google Analytics</strong> anonym messen, wie unsere Website genutzt wird, um sie zu verbessern.
+        Das geschieht nur mit Ihrer Zustimmung. Mehr in der <a href="{{ route('legal.datenschutz') }}" style="color:#1F4D3A;text-decoration:underline;">Datenschutzerklärung</a>.
+    </p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" data-consent="denied" style="padding:9px 16px;border-radius:10px;border:1px solid #d1d5db;background:#fff;font-weight:600;font-size:13px;cursor:pointer;">Ablehnen</button>
+        <button type="button" data-consent="granted" style="padding:9px 18px;border-radius:10px;border:0;background:#1F4D3A;color:#fff;font-weight:600;font-size:13px;cursor:pointer;">Akzeptieren</button>
+    </div>
+</div>
+<script>
+(function () {
+    var box = document.getElementById('smh-consent');
+    var saved = null;
+    try { saved = localStorage.getItem('smh_consent'); } catch (e) {}
+    if (!saved) box.hidden = false;
+    box.querySelectorAll('[data-consent]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var v = b.getAttribute('data-consent');
+            try { localStorage.setItem('smh_consent', v); } catch (e) {}
+            if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: v });
+            box.hidden = true;
+        });
+    });
+})();
+</script>
+@endif
 
 @stack('scripts')
 </body>

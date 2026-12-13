@@ -1,5 +1,6 @@
 @extends('layouts.frontend')
 @section('title', 'Reiseanfrage – ' . $tour->title_de . ' | Safari Mit Harry')
+@section('robots', 'noindex, follow')
 @section('meta_description', 'Senden Sie uns Ihre unverbindliche Anfrage für ' . $tour->title_de . '. Wir melden uns innerhalb von 24 Stunden.')
 
 @push('head')

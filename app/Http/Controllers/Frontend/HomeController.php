@@ -116,9 +116,15 @@ class HomeController extends Controller
 
     public function sitemap(): Response
     {
-        $tours = Tour::where('is_active', true)->get(['slug', 'updated_at']);
+        $tours = Tour::where('is_active', true)
+            ->with(['galleries' => fn ($q) => $q->orderBy('sort_order')->limit(10)])
+            ->with('category:id,type')
+            ->get();
 
-        $content = view('frontend.sitemap', compact('tours'))->render();
+        // Listing pages change whenever a tour on them changes.
+        $lastTourUpdate = optional($tours->max('updated_at'))->toAtomString();
+
+        $content = view('frontend.sitemap', compact('tours', 'lastTourUpdate'))->render();
 
         return response($content, 200, ['Content-Type' => 'application/xml']);
     }

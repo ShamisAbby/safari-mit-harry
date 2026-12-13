@@ -1,6 +1,7 @@
 @extends('layouts.frontend')
 @section('nav_solid','1')   {{-- light page: keep the nav readable --}}
 @section('title', 'Buchen: ' . $tour->title_de . ' | Safari Mit Harry')
+@section('robots', 'noindex, follow')
 
 @push('head')
 <style>

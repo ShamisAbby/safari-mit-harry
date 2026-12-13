@@ -5,17 +5,40 @@
 @section('og_title', $tour->title_de)
 @section('og_description', Str::limit(strip_tags((string) $tour->overview_de), 200))
 
+@section('og_image', $tour->featured_image_url)
+@section('og_type', 'product')
+
 @push('head')
-<script type="application/ld+json">
-<?php echo json_encode([
-    '@context' => 'https://schema.org',
-    '@type' => 'TouristTrip',
-    'name' => $tour->title_de,
-    'description' => Str::limit(strip_tags($tour->overview_de ?? ''), 200),
-    'touristType' => 'Safari',
-    'offers' => ['@type' => 'Offer', 'price' => (string)$tour->adult_price, 'priceCurrency' => $tour->currency],
-], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT); ?>
-</script>
+@php
+    // TouristTrip for Google. The price is only published when it is also
+    // shown on the page: price_hidden tours must not leak it to search engines.
+    $tripSchema = [
+        '@context'    => 'https://schema.org',
+        '@type'       => 'TouristTrip',
+        '@id'         => route('tour.show', $tour->slug).'#trip',
+        'name'        => $tour->title_de,
+        'description' => \App\Support\Seo::description($tour->seo_description_de ?: $tour->overview_de, 300),
+        'url'         => route('tour.show', $tour->slug),
+        'image'       => [$tour->featured_image_url],
+        'inLanguage'  => 'de-DE',
+        'touristType' => ['Safari', 'Wildlife'],
+        'provider'    => ['@id' => url('/').'#organisation'],
+    ];
+    if ($tour->location_de ?: $tour->location) {
+        $tripSchema['itinerary'] = ['@type' => 'Place', 'name' => $tour->location_de ?: $tour->location, 'address' => ['@type' => 'PostalAddress', 'addressCountry' => 'TZ']];
+    }
+    if (! $tour->price_hidden && (float) $tour->adult_price > 0) {
+        $tripSchema['offers'] = [
+            '@type'         => 'Offer',
+            'price'         => number_format((float) $tour->adult_price, 2, '.', ''),
+            'priceCurrency' => $tour->currency ?: 'EUR',
+            'availability'  => 'https://schema.org/InStock',
+            'url'           => route('tour.show', $tour->slug),
+            'seller'        => ['@id' => url('/').'#organisation'],
+        ];
+    }
+@endphp
+<script type="application/ld+json">{!! json_encode($tripSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 <style>
 .tour-hero {
     height: 70vh;

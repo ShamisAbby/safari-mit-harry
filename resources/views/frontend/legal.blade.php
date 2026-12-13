@@ -22,10 +22,11 @@
     $lastUpdated  = \App\Models\Setting::get($settingKey . '_updated_at');
 @endphp
 
-@push('head')
 @unless($hasLegal)
-<meta name="robots" content="noindex,nofollow">
+    @section('robots', 'noindex, nofollow')
 @endunless
+
+@push('head')
 <style>
 .legal-wrap { max-width: 860px; margin: 0 auto; padding: 130px 30px 100px; }
 .legal-title {
