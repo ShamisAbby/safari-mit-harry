@@ -41,8 +41,8 @@ class ContactController extends Controller
 
         // Previously the message was only stored in the database  nobody was
         // notified, so a contact request could sit unread indefinitely.
-        $notifyTo = Setting::get('notification_email')
-            ?: (Setting::get('contact_email') ?: config('app.admin_email'));
+        // Settings address + always info@safarimitharry.com
+        $notifyTo = \App\Support\TeamMail::recipients();
 
         try {
             \Mail::to($notifyTo)->send(new \App\Mail\ContactNotification($message));
@@ -60,10 +60,19 @@ class ContactController extends Controller
             'name' => 'nullable|string|max:150',
         ]);
 
-        NewsletterSubscriber::updateOrCreate(
+        $subscriber = NewsletterSubscriber::updateOrCreate(
             ['email' => $request->email],
             ['name' => $request->name, 'is_active' => true, 'confirmed_at' => now()]
         );
+
+        // Only new sign-ups are announced, not someone signing up twice
+        if ($subscriber->wasRecentlyCreated) {
+            try {
+                \Mail::to(\App\Support\TeamMail::recipients())->send(new \App\Mail\NewsletterNotification($subscriber));
+            } catch (\Exception $e) {
+                \Log::error('Newsletter mail failed for '.$subscriber->email.': '.$e->getMessage());
+            }
+        }
 
         return back()->with('newsletter_success', 'Vielen Dank! Sie haben sich erfolgreich für unseren Newsletter angemeldet.');
     }

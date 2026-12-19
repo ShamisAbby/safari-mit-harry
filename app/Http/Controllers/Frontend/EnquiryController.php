@@ -40,12 +40,13 @@ class EnquiryController extends Controller
 
         $enquiry = Enquiry::create(array_merge($validated, ['tour_id' => $tour->id]));
 
-        $notifyTo = Setting::get('notification_email')
-            ?: (Setting::get('contact_email') ?: config('app.admin_email'));
+        // Settings address + always info@safarimitharry.com
+        $notifyTo = \App\Support\TeamMail::recipients();
 
         try {
-            Mail::to($enquiry->email)->send(new EnquiryConfirmation($enquiry));
+            // Team alert first: a typo in the guest's address must not stop it
             Mail::to($notifyTo)->send(new EnquiryNotification($enquiry));
+            Mail::to($enquiry->email)->bcc(\App\Support\TeamMail::OFFICE)->send(new EnquiryConfirmation($enquiry));
         } catch (\Exception $e) {
             \Log::error('Enquiry mail failed for '.$enquiry->enquiry_ref.': '.$e->getMessage());
         }

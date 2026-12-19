@@ -69,12 +69,13 @@ class BookingController extends Controller
         // Guest confirmation + internal notification.
         // `notification_email` is dedicated to internal alerts so that changing the
         // public contact address can never silently reroute booking notifications.
-        $notifyTo = Setting::get('notification_email')
-            ?: (Setting::get('contact_email') ?: config('app.admin_email'));
+        // Settings address + always info@safarimitharry.com
+        $notifyTo = \App\Support\TeamMail::recipients();
 
         try {
-            Mail::to($booking->email)->send(new \App\Mail\BookingConfirmation($booking));
+            // Team alert first: a typo in the guest's address must not stop it
             Mail::to($notifyTo)->send(new \App\Mail\BookingNotification($booking));
+            Mail::to($booking->email)->bcc(\App\Support\TeamMail::OFFICE)->send(new \App\Mail\BookingConfirmation($booking));
         } catch (\Exception $e) {
             // Never block the booking because mail failed  but do record why,
             // otherwise a misconfigured mailer fails completely silently.
